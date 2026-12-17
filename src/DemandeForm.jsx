@@ -4,9 +4,6 @@ import qrWave from "./qr-wave.jpg";
 
 const NUMERO_WAVE = "76 682 54 10";
 
-const LIEN_WAVE_CAUTION = "https://pay.wave.com/m/M_sn_JCLiAwYORpSA/c/sn/?amount=5000";
-const LIEN_WAVE_MENSUALITE = "https://pay.wave.com/m/M_sn_JCLiAwYORpSA/c/sn/?amount=3000";
-
 function DemandeForm({ onSubmitDemande, userId }) {
   const [appartementsDisponibles, setAppartementsDisponibles] = useState([]);
 
