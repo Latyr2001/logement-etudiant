@@ -1,5 +1,89 @@
 import { useState } from "react";
 import { supabase } from "./supabaseClient";
+import qrWave from "./qr-wave.jpg";
+
+const NUMERO_WAVE = "76 682 54 10";
+const MONTANT_CAUTION = "5 000";
+const MONTANT_MENSUALITE = "3 000";
+
+function CartePaiement() {
+  const [copie, setCopie] = useState(false);
+
+  const copierNumero = async () => {
+    try {
+      await navigator.clipboard.writeText(NUMERO_WAVE.replace(/\s/g, ""));
+      setCopie(true);
+      setTimeout(() => setCopie(false), 2000);
+    } catch (e) {
+      alert("Numéro Wave : " + NUMERO_WAVE);
+    }
+  };
+
+  return (
+    <div style={{
+      maxWidth: "560px",
+      margin: "0 auto",
+      backgroundColor: "#f0fbff",
+      border: "2px solid #29c5e8",
+      borderRadius: "18px",
+      padding: "22px 20px",
+      textAlign: "center",
+      fontFamily: "'Segoe UI', Arial, sans-serif",
+      boxSizing: "border-box",
+    }}>
+      <h3 style={{ color: "#0d3b66", margin: "0 0 14px", fontSize: "17px" }}>
+        💙 Payer votre loyer ou votre caution par Wave
+      </h3>
+
+      <p style={{ color: "#444", fontSize: "14px", margin: "0 0 4px" }}>
+        Envoyez le montant au numéro Wave :
+      </p>
+      <div style={{ fontSize: "34px", fontWeight: "800", color: "#0d3b66", letterSpacing: "2px", margin: "4px 0 10px" }}>
+        {NUMERO_WAVE}
+      </div>
+      <button
+        type="button"
+        onClick={copierNumero}
+        style={{
+          backgroundColor: copie ? "#2e9e5c" : "#29c5e8",
+          color: "white",
+          border: "none",
+          padding: "9px 20px",
+          borderRadius: "22px",
+          cursor: "pointer",
+          fontWeight: "bold",
+          fontSize: "13px",
+        }}
+      >
+        {copie ? "✅ Numéro copié" : "📋 Copier le numéro"}
+      </button>
+
+      <p style={{ color: "#444", fontSize: "14px", margin: "22px 0 10px" }}>
+        Ou scannez le QR code marchand :
+      </p>
+      <div style={{
+        display: "inline-block",
+        backgroundColor: "white",
+        padding: "12px",
+        borderRadius: "16px",
+        boxShadow: "0 2px 10px rgba(13,59,102,0.10)",
+      }}>
+        <img
+          src={qrWave}
+          alt="QR code Wave"
+          style={{ width: "220px", maxWidth: "100%", display: "block", borderRadius: "10px" }}
+        />
+      </div>
+
+      <p style={{ color: "#0d3b66", fontSize: "14px", margin: "20px 0 6px" }}>
+        Caution (premier mois) : <strong>{MONTANT_CAUTION} FCFA</strong> &nbsp;·&nbsp; Mensualité : <strong>{MONTANT_MENSUALITE} FCFA</strong>
+      </p>
+      <p style={{ color: "#777", fontSize: "12.5px", margin: 0 }}>
+        Après le paiement, gardez la capture d'écran de la confirmation Wave. Un problème ? Appelez le même numéro.
+      </p>
+    </div>
+  );
+}
 
 function DemandeForm({ onSubmitDemande, userId }) {
   const [formData, setFormData] = useState({
@@ -123,6 +207,9 @@ function DemandeForm({ onSubmitDemande, userId }) {
       <div style={{ padding: "30px", textAlign: "center", fontFamily: "'Segoe UI', Arial, sans-serif" }}>
         <h2 style={{ color: bleuFonce, fontSize: "20px" }}>Merci {formData.prenom} !</h2>
         <p style={{ fontSize: "14px", color: "#555" }}>Votre demande de logement a bien été enregistrée.</p>
+        <div style={{ marginTop: "20px" }}>
+          <CartePaiement />
+        </div>
       </div>
     );
   }

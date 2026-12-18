@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { supabase } from "./supabaseClient";
 import DemandeForm from "./DemandeForm";
+import qrWave from "./qr-wave.jpg";
 import logo from "./logo.png";
 import equipe from "./equipe.jpg";
 import emailjs from "@emailjs/browser";
@@ -15,6 +16,157 @@ const ORDRE_ANNEE_SCOLAIRE = [...MOIS_FR.slice(9), ...MOIS_FR.slice(0, 9)];
 const LIEUX_CHAMBRE = ["Campus social", "ESP", "Claudel"];
 
 const MOT_DE_PASSE_CAMPUS = "AEERN-campus2026";
+
+const NUMERO_WAVE = "76 682 54 10";
+const MONTANT_CAUTION = "5 000";
+const MONTANT_MENSUALITE = "3 000";
+
+const CONTACTS = [
+  { icone: "🏠", titre: "Questions logements", nom: "PCS", numero: "76 682 54 10" },
+  { icone: "🛠️", titre: "Service technique", nom: "Maurice Latyr Tine", numero: "76 760 23 54" },
+  { icone: "🛠️", titre: "Service technique", nom: "Ibra Dione", numero: "+221 76 329 10 03" },
+];
+
+const BLEU_FONCE = "#0d3b66";
+const BLEU_MOYEN = "#1e5fa8";
+const POLICE = "'Segoe UI', Arial, sans-serif";
+
+const lienTel = (numero) => {
+  const s = numero.replace(/\s/g, "");
+  return "tel:" + (s.startsWith("+") ? s : "+221" + s);
+};
+
+function CartePaiement() {
+  const [copie, setCopie] = useState(false);
+
+  const copierNumero = async () => {
+    try {
+      await navigator.clipboard.writeText(NUMERO_WAVE.replace(/\s/g, ""));
+      setCopie(true);
+      setTimeout(() => setCopie(false), 2000);
+    } catch (e) {
+      alert("Numéro Wave : " + NUMERO_WAVE);
+    }
+  };
+
+  return (
+    <div style={{
+      maxWidth: "560px",
+      margin: "0 auto",
+      backgroundColor: "#f0fbff",
+      border: "2px solid #29c5e8",
+      borderRadius: "18px",
+      padding: "22px 20px",
+      textAlign: "center",
+      fontFamily: POLICE,
+      boxSizing: "border-box",
+    }}>
+      <h3 style={{ color: BLEU_FONCE, margin: "0 0 14px", fontSize: "17px" }}>
+        💙 Payer votre loyer ou votre caution par Wave
+      </h3>
+
+      <p style={{ color: "#444", fontSize: "14px", margin: "0 0 4px" }}>
+        Envoyez le montant au numéro Wave :
+      </p>
+      <div style={{ fontSize: "34px", fontWeight: "800", color: BLEU_FONCE, letterSpacing: "2px", margin: "4px 0 10px" }}>
+        {NUMERO_WAVE}
+      </div>
+      <button
+        type="button"
+        onClick={copierNumero}
+        style={{
+          backgroundColor: copie ? "#2e9e5c" : "#29c5e8",
+          color: "white",
+          border: "none",
+          padding: "9px 20px",
+          borderRadius: "22px",
+          cursor: "pointer",
+          fontWeight: "bold",
+          fontSize: "13px",
+        }}
+      >
+        {copie ? "✅ Numéro copié" : "📋 Copier le numéro"}
+      </button>
+
+      <p style={{ color: "#444", fontSize: "14px", margin: "22px 0 10px" }}>
+        Ou scannez le QR code marchand :
+      </p>
+      <div style={{
+        display: "inline-block",
+        backgroundColor: "white",
+        padding: "12px",
+        borderRadius: "16px",
+        boxShadow: "0 2px 10px rgba(13,59,102,0.10)",
+      }}>
+        <img
+          src={qrWave}
+          alt="QR code Wave"
+          style={{ width: "220px", maxWidth: "100%", display: "block", borderRadius: "10px" }}
+        />
+      </div>
+
+      <p style={{ color: BLEU_FONCE, fontSize: "14px", margin: "20px 0 6px" }}>
+        Caution (premier mois) : <strong>{MONTANT_CAUTION} FCFA</strong> &nbsp;·&nbsp; Mensualité : <strong>{MONTANT_MENSUALITE} FCFA</strong>
+      </p>
+      <p style={{ color: "#777", fontSize: "12.5px", margin: 0 }}>
+        Après le paiement, gardez la capture d'écran de la confirmation Wave. Un problème ? Appelez le même numéro.
+      </p>
+    </div>
+  );
+}
+
+function SectionAide() {
+  return (
+    <div style={{
+      backgroundColor: "#f0f6fc",
+      padding: "40px 20px 50px",
+      textAlign: "center",
+      fontFamily: POLICE,
+    }}>
+      <h2 style={{ color: BLEU_FONCE, fontSize: "22px", margin: "0 0 6px" }}>Besoin d'aide ?</h2>
+      <p style={{ color: "#777", fontSize: "14px", margin: "0 0 24px" }}>
+        Notre équipe reste à votre disposition pour toute question.
+      </p>
+
+      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "16px" }}>
+        {CONTACTS.map((c, i) => (
+          <div
+            key={i}
+            style={{
+              backgroundColor: "white",
+              borderRadius: "16px",
+              padding: "18px 24px",
+              minWidth: "240px",
+              textAlign: "left",
+              boxShadow: "0 2px 12px rgba(13,59,102,0.07)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
+              <div style={{
+                width: "36px",
+                height: "36px",
+                borderRadius: "10px",
+                backgroundColor: "#eaf1fb",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "17px",
+              }}>{c.icone}</div>
+              <strong style={{ color: BLEU_FONCE, fontSize: "15px" }}>{c.titre}</strong>
+            </div>
+            <div style={{ color: "#888", fontSize: "13px", marginBottom: "4px" }}>{c.nom}</div>
+            <a
+              href={lienTel(c.numero)}
+              style={{ color: BLEU_MOYEN, fontWeight: "bold", fontSize: "18px", textDecoration: "none" }}
+            >
+              {c.numero}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function App() {
   const [page, setPage] = useState("accueil");
@@ -600,9 +752,13 @@ function App() {
               />
             </div>
 
-            {/* Reçus de paiement — visible uniquement une fois connecté */}
+            {/* Paiement + reçus — visible uniquement une fois connecté */}
             {session && !estAdmin && (
               <>
+                <div style={{ maxWidth: "700px", margin: "34px auto 0" }}>
+                  <CartePaiement />
+                </div>
+
                 <div style={{
                   maxWidth: "700px",
                   margin: "34px auto 0",
@@ -877,6 +1033,8 @@ function App() {
               </div>
             ))}
           </div>
+
+          <SectionAide />
         </>
       )}
 
