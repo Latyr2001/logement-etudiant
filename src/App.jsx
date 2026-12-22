@@ -24,6 +24,9 @@ const MOT_DE_PASSE_CAMPUS = "AEERN-campus2026";
 
 const NUMERO_WAVE = "76 682 54 10";
 
+const LIEN_WAVE_CAUTION = "https://pay.wave.com/m/M_sn_JCLiAwYORpSA/c/sn/?amount=5000";
+const LIEN_WAVE_MENSUALITE = "https://pay.wave.com/m/M_sn_JCLiAwYORpSA/c/sn/?amount=3000";
+
 function App() {
   const [page, setPage] = useState("accueil");
   const [demandes, setDemandes] = useState([]);
@@ -796,7 +799,7 @@ function App() {
             .pied { margin-top: 24px; font-size: 11px; color: #999; }
           </style>
 
- </head>
+</head>
         <body onload="window.print()">
           <h1>Logements par appartement — Keur Bou Mag Bii</h1>
           <p class="sous-titre">AEERN — Liste des étudiants avec logement validé — généré le ${dateGeneration}</p>
@@ -1596,6 +1599,7 @@ function App() {
                   </>
                 )}
               </div>
+
  ) : (
               <>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
